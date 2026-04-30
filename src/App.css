@@ -1,29 +1,48 @@
+/* Limita o tamanho do grid para as bandeiras não ficarem gigantes */
 .countries-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 20px;
   padding: 20px;
 }
 
-.country-link {
-  text-decoration: none; /* Remove o sublinhado do link */
-  color: inherit;
+/* Controla o tamanho da imagem da bandeira */
+.country-card img {
+  width: 100%;
+  height: 150px; /* Altura fixa para manter o padrão */
+  object-fit: cover; /* Faz a imagem preencher o espaço sem distorcer */
+  border-radius: 8px 8px 0 0; /* Arredonda só os cantos de cima */
 }
 
 .country-card {
-  border: 1px solid #333;
+  background-color: #1a1a1a; /* Cor escura para combinar com seu VS Code */
   border-radius: 8px;
-  background: #1a1a1a;
+  overflow: hidden;
   transition: transform 0.2s;
-  cursor: pointer;
+  border: 1px solid #333;
 }
 
 .country-card:hover {
-  transform: scale(1.05); /* Efeito de zoom igual ao que você usou no TV Flix */
+  transform: scale(1.05); /* Efeito de zoom leve ao passar o mouse */
 }
 
-.country-card img {
-  width: 100%;
-  height: 120px;
-  object-fit: cover; /* Garante que a bandeira preencha o espaço sem deformar */
+.search-input {
+  width: 90%; /* Faz a barra ocupar quase toda a largura disponível em telas pequenas */
+  max-width: 800px; /* Aumentamos de 500px para 800px para telas maiores */
+  padding: 15px 25px; /* Aumentamos o enchimento interno para a barra ficar mais "gordinha" */
+  font-size: 18px; /* Aumentamos o tamanho da letra para facilitar a leitura */
+  
+  /* Mantendo suas configurações anteriores com pequenos ajustes */
+  border-radius: 30px; /* Deixa as bordas mais arredondadas e modernas */
+  border: 2px solid #444; 
+  outline: none;
+  background-color: #ffffff; /* Um tom escuro que combina com o tema */
+  color: white;
+  transition: all 0.3s ease; /* Suaviza a mudança ao clicar */
+}
+
+.search-input:focus {
+  border-color: #646cff;
+  box-shadow: 0 0 12px rgba(100, 108, 255, 0.4);
+  background-color: #2a2a2a; /* Dá um leve destaque ao fundo quando clicado */
 }
